@@ -531,3 +531,17 @@ describe("Vitest — modifiers that must run", () => {
     )
   })
 })
+
+test("seeded integer boundaries distinguish strict and inclusive comparisons", () => {
+  let seed = ref(473)
+  for _i in 1 to 128 {
+    seed := (seed.contents * 25173 + 13849) % 65536
+    let x = seed.contents - 32768
+    expect(x)->toBeGreaterThanOrEqual(x)
+    expect(x)->toBeLessThanOrEqual(x)
+    expect(x)->not_->toBeGreaterThan(x)
+    expect(x)->not_->toBeLessThan(x)
+    expect(x)->toBeGreaterThan(x - 1)
+    expect(x)->toBeLessThan(x + 1)
+  }
+})
