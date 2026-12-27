@@ -88,11 +88,10 @@ type configEnv = {
 external defineConfig: config => config = "defineConfig"
 
 /**
- * Function form of `defineConfig`: receives the resolved `configEnv` and returns
- * a config, enabling mode/command-dependent settings.
+ * Returns the factory unchanged. Vitest calls it with the resolved environment.
  */
 @module("vitest/config")
-external defineConfigFn: (configEnv => config) => config = "defineConfig"
+external defineConfigFn: (configEnv => config) => (configEnv => config) = "defineConfig"
 
 /**
  * Deep-merge two configs. `defaults` provides the base, `overrides` wins on

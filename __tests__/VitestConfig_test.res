@@ -71,16 +71,15 @@ describe("VitestConfig — defineConfig", () => {
     t.environment->expect->Vitest.toEqual(None)
   })
 
-  test("defineConfigFn accepts the function form (configEnv => config)", () => {
-    // `defineConfig` is identity at runtime, so the function form returns the
-    // closure itself. We verify the binding accepts a `configEnv => config`
-    // closure and that the closure maps the resolved env to a config.
-    let build = (env: VitestConfig.configEnv) =>
-      VitestConfig.defineConfig({test: {globals: env.mode == "test"}})
-    let _fn = VitestConfig.defineConfigFn(build)
+  test("defineConfigFn returns a callable config factory", () => {
+    let build = VitestConfig.defineConfigFn(env => {
+      test: {globals: env.mode == "test"},
+    })
 
-    let produced = build({mode: "test", command: "serve"})
-    (produced.test->Option.getOrThrow).globals->expect->Vitest.toEqual(Some(true))
+    let testing = build({mode: "test", command: "serve"})
+    let production = build({mode: "production", command: "build"})
+    (testing.test->Option.getOrThrow).globals->expect->Vitest.toEqual(Some(true))
+    (production.test->Option.getOrThrow).globals->expect->Vitest.toEqual(Some(false))
   })
 
   test("supports recursive projects entries via defineProject", () => {

@@ -181,7 +181,7 @@ bindings. Use ReScript helper functions instead of fixtures, and a dedicated
 ### `VitestConfig` (`vitest/config`)
 
 Minimal config-side bindings: `defineConfig`, `defineConfigFn` (function form
-receiving `{mode, command}`), `mergeConfig`, `defineProject`. Configs are typed
+returning a factory that receives `{mode, command}`), `mergeConfig`, `defineProject`. Configs are typed
 with optional-record types covering the common `test` fields — `globals`,
 `environment`, `include_`, `exclude`, `setupFiles`, `coverage`, `pool`,
 `testTimeout`, `hookTimeout`, `reporters`, `watch`, `projects` — and `coverage`

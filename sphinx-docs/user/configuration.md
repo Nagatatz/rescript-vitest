@@ -62,6 +62,8 @@ the long tail of `test` options are left to a plain JS config file. Config
 objects are write-once data with a large, churning surface, so full coverage is
 not worth the maintenance cost.
 
+Export the result of `defineConfigFn` directly. To inspect a config, call the returned function with an environment, for example `build({mode: "test", command: "serve"})`, before reading `test`. Earlier bindings incorrectly typed the function as a config object.
+
 ```rescript
 // MyConfig.res
 let config = VitestConfig.defineConfig({

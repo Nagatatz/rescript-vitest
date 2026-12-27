@@ -221,3 +221,5 @@ msgstr ""
 #~ msgid "Description of the setting"
 #~ msgstr "設定項目の説明"
 
+msgid "Export the result of `defineConfigFn` directly. To inspect a config, call the returned function with an environment, for example `build({mode: \"test\", command: \"serve\"})`, before reading `test`. Earlier bindings incorrectly typed the function as a config object."
+msgstr "`defineConfigFn` の戻り値はそのままエクスポートできます。設定を参照する場合は、先に `build({mode: \"test\", command: \"serve\"})` のように環境を渡して関数を呼び出し、その結果の `test` を読み取ります。以前のバインディングでは、戻り値の型を誤って設定オブジェクトとしていました。"
