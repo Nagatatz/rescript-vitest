@@ -65,7 +65,7 @@ describe("Expect — strings & collections", () => {
   test("strings", () => {
     expect("hello world")->toContainString("world")
     expect("hello")->toMatch("ell")
-    expect("hello")->toMatchRegExp(%re("/^h.*o$/"))
+    expect("hello")->toMatchRegExp(RegExp.fromString("^h.*o$"))
   })
 
   test("collections", () => {
@@ -110,7 +110,7 @@ describe("Expect — exceptions", () => {
   })
 
   test("toThrow matching a regular expression", () => {
-    expect(() => JsError.throw(JsError.make("code 42")))->toThrowRegExp(%re("/code [0-9]+/"))
+    expect(() => JsError.throw(JsError.make("code 42")))->toThrowRegExp(RegExp.fromString("code [0-9]+"))
   })
 })
 
@@ -346,7 +346,7 @@ describe("Expect — asymmetric matchers", () => {
   test("stringContaining / stringMatching match patterns", () => {
     expect("hello world")->toEqual(Expect.stringContaining("world"))
     expect("hello123")->toEqual(Expect.stringMatching("[0-9]+"))
-    expect("hello")->toEqual(Expect.stringMatchingRegExp(%re("/^h/")))
+    expect("hello")->toEqual(Expect.stringMatchingRegExp(RegExp.fromString("^h")))
   })
 
   test("closeTo matches approximate numbers", () => {
@@ -404,7 +404,7 @@ describe("Expect — negated asymmetric matchers", () => {
   test("Not.stringContaining / stringMatching", () => {
     expect("hello")->toEqual(Expect.Not.stringContaining("xyz"))
     expect("hello")->toEqual(Expect.Not.stringMatching("[0-9]"))
-    expect("hello")->toEqual(Expect.Not.stringMatchingRegExp(%re("/[0-9]/")))
+    expect("hello")->toEqual(Expect.Not.stringMatchingRegExp(RegExp.fromString("[0-9]")))
   })
 
   test("Not.closeTo", () => {
