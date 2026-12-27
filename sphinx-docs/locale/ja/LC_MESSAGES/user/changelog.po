@@ -25,6 +25,20 @@ msgid "Changelog"
 msgstr "変更履歴"
 
 #: ../../user/changelog.md:3
+msgid "Unreleased"
+msgstr "未リリース"
+
+#: ../../user/changelog.md:7
+msgid ""
+"**Breaking type correction.** `VitestConfig.defineConfigFn` now returns "
+"`configEnv => config`, matching Vitest 4 and 5. Pass the returned function "
+"to Vitest directly, or call it with an environment before reading config fields."
+msgstr ""
+"**型の修正に伴う破壊的変更。** Vitest 4 と 5 の挙動に合わせて、"
+"`VitestConfig.defineConfigFn` の戻り値の型を `configEnv => config` に修正しました。"
+"返された関数はそのまま Vitest に渡せます。設定のフィールドを参照する場合は、先に環境を渡して関数を呼び出してください。"
+
+#: ../../user/changelog.md:9
 msgid "0.3.0 (2026-10-29)"
 msgstr ""
 
@@ -380,9 +394,6 @@ msgstr "async body の条件付きテスト: `testSkipIfAsync`、`testRunIfAsync
 #: ../../user/changelog.md:75
 msgid "Fake-timer tick mode: `setTimerTickMode`."
 msgstr "フェイクタイマーの tick モード: `setTimerTickMode`。"
-
-#~ msgid "Unreleased"
-#~ msgstr "未リリース"
 
 #~ msgid "Fixed"
 #~ msgstr "修正"

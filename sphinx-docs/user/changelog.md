@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- **Breaking type correction.** `VitestConfig.defineConfigFn` now returns `configEnv => config`, matching Vitest 4 and 5. Pass the returned function to Vitest directly, or call it with an environment before reading config fields.
+
 ## 0.3.0 (2026-10-29)
 
 ### Added
